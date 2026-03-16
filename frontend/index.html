@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manhattan Free Gym Finder</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- App CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">NYC FREE GYM FINDER</h1>
+            <p class="subtitle">Discover gyms in Manhattan offering free first classes</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar with filters -->
+            <aside class="sidebar">
+                <div class="filters">
+                    <h2 class="filters-title">Filters</h2>
+
+                    <!-- Free Offers Toggle -->
+                    <div class="filter-group">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="filter-free-only" class="toggle-input">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-text">Free offers only</span>
+                        </label>
+                    </div>
+
+                    <!-- Gym Type Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Gym Type</label>
+                        <select id="filter-gym-type" class="filter-select">
+                            <option value="">All types</option>
+                            <option value="gym">Gym</option>
+                            <option value="yoga">Yoga</option>
+                            <option value="pilates">Pilates</option>
+                            <option value="boxing">Boxing</option>
+                            <option value="crossfit">CrossFit</option>
+                            <option value="fitness_studio">Fitness Studio</option>
+                        </select>
+                    </div>
+
+                    <!-- Minimum Rating Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Minimum Rating</label>
+                        <select id="filter-min-rating" class="filter-select">
+                            <option value="">Any rating</option>
+                            <option value="3">3+ stars</option>
+                            <option value="3.5">3.5+ stars</option>
+                            <option value="4">4+ stars</option>
+                            <option value="4.5">4.5+ stars</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort By -->
+                    <div class="filter-group">
+                        <label class="filter-label">Sort By</label>
+                        <select id="sort-by" class="filter-select">
+                            <option value="name">Name</option>
+                            <option value="rating">Rating (High to Low)</option>
+                            <option value="free-first">Free Offers First</option>
+                        </select>
+                    </div>
+
+                    <!-- Refresh Button -->
+                    <button id="refresh-btn" class="refresh-btn">
+                        <span class="refresh-icon">&#8635;</span>
+                        Refresh Data
+                    </button>
+
+                    <!-- Status -->
+                    <div id="status-container" class="status-container hidden">
+                        <div class="status-text" id="status-text">Refreshing...</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-value" id="total-gyms">-</span>
+                        <span class="stat-label">Total Gyms</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="free-offers">-</span>
+                        <span class="stat-label">Free Offers</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Map and Cards -->
+            <div class="content">
+                <!-- Map -->
+                <div id="map" class="map"></div>
+
+                <!-- Gym Cards -->
+                <div class="cards-container">
+                    <div id="gym-cards" class="gym-cards">
+                        <!-- Cards will be inserted here -->
+                    </div>
+                    <div id="loading-skeleton" class="loading-skeleton">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                    <div id="no-results" class="no-results hidden">
+                        <p>No gyms found matching your filters.</p>
+                        <p>Try adjusting your filters or click "Refresh Data" to fetch new gyms.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Data refreshed: <span id="last-refresh">Never</span></p>
+            <p>Built with FastAPI + Vanilla JS</p>
+        </footer>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- App JS -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
